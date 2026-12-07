@@ -13,14 +13,14 @@ GenotypeFiltering <- function(inGenotypes, minPresent = 75, maxPresent = 10000, 
   return(filteredGenotypes)
 }
 
-ParseGenotypes <- function(genotypePath = "Genotyped_SNPs/") {
-  snpCsvFiles <- list.files(genotypePath, pattern = ".csv", full.names = TRUE)
+ParseGenotypes <- function(genotypePath = "Genotyped_SNPs/", filePattern = "genotypes.csv") {
+  snpCsvFiles <- list.files(genotypePath, pattern = filePattern, full.names = TRUE)
   loadedFiles <- lapply(snpCsvFiles, read.table, sep = ',', header = TRUE, check.names = FALSE)
   loadedGenotypes <- cbind(Status = 'Loaded', do.call(rbind, loadedFiles))
   loadedGenotypes[is.na(loadedGenotypes)] <- ''
   loadedGenotypes$Sample <- toupper(loadedGenotypes$Sample)
   loadedGenotypes$Status[duplicated(loadedGenotypes$Sample)] <- "Duplicated" # mark duplications of names # moved up
-  loadedGenotypes$Status[grepl("NEGATIVE|POSITIVE", loadedGenotypes$Sample)] <- "Control" # mark controls # moved down
+  loadedGenotypes$Status[grepl("NEGATIVE|POSITIVE|POS|NEG", loadedGenotypes$Sample)] <- "Control" # mark controls # moved down
   return(loadedGenotypes)
 }
 

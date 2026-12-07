@@ -19,6 +19,7 @@ source("genotyping_functions.r")
 allGenotypes <- ParseGenotypes(genotypePath = "../3_Genotyped_SNPs/")
 
 # Remove duplicates and controls:
+if(sum(allGenotypes$Status == "Duplicated") > 0) {cat(paste0("Duplicated names to remove: ", allGenotypes$Sample[allGenotypes$Status == "Duplicated"]))}
 allGenotypes <- allGenotypes[allGenotypes$Status != "Duplicated", ] # no duplicated names are allowed past this point
 allGenotypes <- allGenotypes[allGenotypes$Status != "Control", ] # no controls are allowed past this point
 
