@@ -69,7 +69,7 @@ setting_flag = sys.argv[2] # genotype or depth
 
 # Get names of files and samples:
 all_fastq_files = [i for i in os.listdir(data_folder) if i.endswith('fastq.gz')]
-all_samples = list(set([i.split('_')[2].split('-')[0] for i in all_fastq_files])) # this will summarise samples with the same names (happens in Becky was in a prank mood while naming samples)
+all_samples = list(set([i.split('_')[2] for i in all_fastq_files])) # shorten names, perhaps not absolutely necessary given shortening below splitting on 'BMK'
 
 # Load loci print order:
 full_loci_list = []
