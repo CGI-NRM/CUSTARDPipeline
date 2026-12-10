@@ -13,7 +13,7 @@ GenotypeFiltering <- function(inGenotypes, minPresent = 75, maxPresent = 10000, 
   return(filteredGenotypes)
 }
 
-ParseGenotypes <- function(genotypePath = "Genotyped_SNPs/", filePattern = "genotypes.csv") {
+ParseGenotypes <- function(genotypePath = "../3_Genotyped_SNPs/", filePattern = "genotypes.csv") {
   snpCsvFiles <- list.files(genotypePath, pattern = filePattern, full.names = TRUE)
   loadedFiles <- lapply(snpCsvFiles, read.table, sep = ',', header = TRUE, check.names = FALSE)
   loadedGenotypes <- cbind(Status = 'Loaded', do.call(rbind, loadedFiles))
