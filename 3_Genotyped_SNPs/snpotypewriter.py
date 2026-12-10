@@ -90,5 +90,5 @@ for i in all_samples:
             sample_genotypes[cur_locus_key] = determine_genotype(sample_dict[cur_locus_key])
         print(i.split('BMK')[0] + ',' + recurring_csv(sample_genotypes, full_loci_list.copy(), 'EMPTY'))
     elif setting_flag == 'depth':
-        depth_dict = {i:str(sum([int(j) for j in sample_dict[i].values()])) for i in sample_dict.keys()}
+        depth_dict = {locus_key:str(sum([int(locus_val) for locus_val in sample_dict[locus_key].values()])) for locus_key in sample_dict.keys()}
         print(i.split('BMK')[0] + ',' + recurring_csv(depth_dict, full_loci_list.copy(), 'EMPTY'))
